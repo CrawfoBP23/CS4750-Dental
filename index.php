@@ -25,5 +25,6 @@ try {
         case 'staff-form': require __DIR__.'/staff-form.php'; break;
         default: http_response_code(404); echo '<h1>Page not found</h1>';
     }
-} catch (Throwable $e) { error_log(get_class($e).' in application'); http_response_code(500); echo '<p>Unable to complete the request. Check database configuration or contact your administrator.</p>'; }
+} catch (Throwable $e) { error_log(get_class($e).': '.$e->getMessage());
+error_log($e->getTraceAsString()); http_response_code(500); echo '<p>Unable to complete the request. Check database configuration or contact your administrator.</p>'; }
 echo '</main></body></html>';

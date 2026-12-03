@@ -13,10 +13,10 @@ if (!is_string($q)) {
 }?>
 <h1>Staff</h1>
 <a class="button" href="?page=staff-form">Add Staff</a>
-<form method="get">
+<form method="get" class="search-form">
     <input type="hidden" name="page" value="staff">
     <label>Search by name
-        <input name="q" value="<?=h($q)?>">
+        <input class="search-bar" name="q" value="<?=h($q)?>">
     </label>
     <button>Search</button>
 </form>
@@ -42,3 +42,15 @@ if (!is_string($q)) {
     </tbody>
 </table>
 <p>Showing up to 200 matching staff.</p>
+<style>
+    .button {
+        display: inline-block;
+        margin-bottom: 20px;
+    }
+    .search-form {
+        margin-bottom: 24px;
+    }
+    .search-bar{
+        margin-bottom: 10px;
+    }
+</style>
