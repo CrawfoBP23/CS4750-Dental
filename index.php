@@ -13,11 +13,13 @@ if (!$local && empty($_SESSION['user_id'])) {
 $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
 try {
     if ($page === 'patient-save') { require __DIR__.'/patient-save.php'; exit; }
+    if ($page === 'patient-delete') { require __DIR__.'/patient-delete.php'; exit; }
     require __DIR__.'/header.php';
     switch ($page) {
         case 'home': echo '<h1>Dental practice</h1><p>Use the navigation to manage patients.</p>'; break;
         case 'test-db': require __DIR__.'/test-db.php'; break;
         case 'patients': require __DIR__.'/patients.php'; break;
+        case 'patient': require __DIR__.'/patient.php'; break;
         case 'patient-form': require __DIR__.'/patient-form.php'; break;
         default: http_response_code(404); echo '<h1>Page not found</h1>';
     }
