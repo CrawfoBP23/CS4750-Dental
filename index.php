@@ -7,6 +7,8 @@ function h($v): string { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'
 function query($sql, $args=[]): PDOStatement { $s=db()->prepare($sql); $s->execute($args); return $s; }
 // Sidney: Added the appointment-save and coverage roots and appointment statuses shown in the "Add Appointment" form which should match to what Maya's triggers expect 
 const APPT_STATUSES = ['Scheduled', 'Completed', 'Cancelled', 'No-show'];
+const POLICY_STATUSES = ['Active', 'Inactive'];
+const POLICY_RELATIONSHIPS = ['Self', 'Spouse', 'Child'];
 $page = $_GET['page'] ?? 'home';
 $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
 try {
