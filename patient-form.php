@@ -25,7 +25,8 @@ $fields=['firstName'=>['First name',40,true],'lastName'=>['Last name',40,true],'
 <?php foreach(['allergies'=>['Allergy',40,$all],'conditions'=>['Condition',60,$conditions]] as $key=>[$label,$len,$values]): ?>
 <h3><?=h(ucfirst($key))?></h3><div id="<?=$key?>"><?php foreach($values as $value): ?><div class="repeat"><label><?=h($label)?><input name="<?=$key?>[]" maxlength="<?=$len?>" value="<?=h($value)?>"></label><button type="button" onclick="this.parentElement.remove()">Remove</button></div><?php endforeach; ?></div><button type="button" onclick="addRow('<?=$key?>','<?=$label?>',<?=$len?>)">Add <?=h(strtolower($label))?></button>
 <?php endforeach; ?></fieldset>
-<fieldset><legend>Insurance</legend><p>Reserved for insurance integration.</p><!-- Sid: integrate fields here and save inside the same transaction. --></fieldset>
+<!-- Sidney: Loads insurance-box.php here so the insurance fields show up inside the patient form and save with it. -->
+<fieldset><legend>Insurance</legend><?php require __DIR__.'/insurance-box.php'; ?></fieldset>
 <button type="submit">Save Patient</button> <a href="?page=patients">Cancel</a></form>
 <script>
 function addRow(key,label,max){const row=document.createElement('div');row.className='repeat';const l=document.createElement('label');l.textContent=label;const input=document.createElement('input');input.name=key+'[]';input.maxLength=max;l.append(input);const b=document.createElement('button');b.type='button';b.textContent='Remove';b.onclick=()=>row.remove();row.append(l,b);document.getElementById(key).append(row);input.focus();}
