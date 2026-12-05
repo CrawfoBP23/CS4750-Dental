@@ -32,6 +32,7 @@ try {
   else {query('INSERT INTO Guardian (firstName,lastName,phone) VALUES (?,?,?)',[$guardian['firstName'],$guardian['lastName'],$guardian['phone']]);$gid=(int)$pdo->lastInsertId();}
   if($old)query('UPDATE MinorPatient SET guardianID=?,relationship=? WHERE patientID=?',[$gid,$guardian['relationship'],$id]);else query('INSERT INTO MinorPatient (patientID,guardianID,relationship) VALUES (?,?,?)',[$id,$gid,$guardian['relationship']]);
  }else query('DELETE FROM MinorPatient WHERE patientID=?',[$id]);
- // Sid: save insurance here before commit.
+ // Sidney: The patient' details and htier insurance policies are saved togther as on action; so if any policy has an error, nothing on the form gets saved
+ require __DIR__.'/insurance-save.php';
  $pdo->commit();header('Location: ?page=patient-form&id='.$id.'&saved=1',true,303);exit;
 }catch(Throwable $e){if(isset($pdo)&&$pdo->inTransaction())$pdo->rollBack();http_response_code($e instanceof InvalidArgumentException?422:500);echo '<p>'.h($e instanceof InvalidArgumentException?$e->getMessage():'Unable to save patient. No changes were committed.').'</p><p><a href="?page=patients">Return to patients</a></p>';}
