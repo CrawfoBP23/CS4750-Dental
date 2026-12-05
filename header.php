@@ -14,7 +14,7 @@ if (!defined('APP_ACCESS')) {
     <a href="?page=home">Home</a>
     <a href="?page=patients">Patients</a>
     <a href="?page=patient-form">Add Patient</a>
-    // Sidney: added 'Coverage Rules" to the header as a page option  
+    < !-- Sidney: added 'Coverage Rules" to the header as a page option -->
     <a href="?page=coverage">Coverage Rules</a>
     <a href="?page=test-db">Providers</a>
     <?php if (isAdmin()): ?> 
