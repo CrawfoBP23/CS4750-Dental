@@ -13,6 +13,11 @@ $guardian = query('SELECT G.firstName, G.lastName, G.phone, G.patientID, M.relat
 $dependents = query('SELECT P.patientID, P.firstName, P.lastName, M.relationship
     FROM Guardian G JOIN MinorPatient M ON M.guardianID = G.guardianID JOIN Patient P ON P.patientID = M.patientID
     WHERE G.patientID = ? ORDER BY P.lastName, P.firstName', [$id])->fetchAll();
+// Sidney: added this to get the patient's insurance politices and the names of their plan
+$policies = query('SELECT IP.planCode, IP.memberID, IP.groupNum, IP.status, IP.policyHolder, IP.policyRelationship,
+        Pl.planName, Pl.carrier
+    FROM Insurance_Policy IP JOIN Insurance_Plan Pl ON IP.planCode = Pl.planCode
+    WHERE IP.patientID = ? ORDER BY Pl.planName', [$id])->fetchAll();
 
 $age = (new DateTimeImmutable($p['DoB']))->diff(new DateTimeImmutable('today'))->y; // derived from DoB
 $name = $p['firstName'] . ' ' . $p['lastName'];
@@ -76,13 +81,31 @@ ul.plain{margin:0;padding-left:20px}
 <?php endif; ?>
 
 <fieldset id="insurance"><legend>Insurance</legend>
-<p class="placeholder">Reserved for insurance integration.</p>
-<!-- Sid: insurance card goes here (plan, member ID, group number, link to coverage.php). $id holds the patientID. -->
+<!-- Sidney: Insurance card goes here (plan, member ID, group number, link to coverage.php). This lists the patient's policies and links to their coverage rules -->
+<?php if (!$policies): ?>
+  <p class="placeholder">No insurance on file.</p>
+<?php else: ?>
+  <table>
+    <thead><tr><th>Plan</th><th>Member ID</th><th>Group #</th><th>Status</th><th>Policy holder</th></tr></thead>
+    <tbody>
+    <?php foreach ($policies as $pol): ?>
+      <tr>
+        <td><?= h($pol['planName']) ?><br><small><?= h($pol['carrier']) ?></small></td>
+        <td><?= h($pol['memberID']) ?></td>
+        <td><?= $v($pol['groupNum']) ?></td>
+        <td><?= h($pol['status']) ?></td>
+        <td><?= h($pol['policyHolder']) ?> (<?= h($pol['policyRelationship']) ?>)</td>
+      </tr>
+    <?php endforeach; ?>
+    </tbody>
+  </table>
+  <p><a href="?page=coverage&id=<?= h($id) ?>">View coverage rules →</a></p>
+<?php endif; ?>
 </fieldset>
 
 <fieldset id="appointments"><legend>Appointment history</legend>
-<p class="placeholder">Reserved for appointment history.</p>
-<!-- Sid: require appointments.php here. $id holds the patientID. -->
+<!-- Sidney Appointment history and "Add Appointment" form. The code is in appointments.php -->
+<?php require __DIR__ . '/appointments.php'; ?>
 </fieldset>
 
 <?php require __DIR__ . '/delete-dialog.php'; ?>
