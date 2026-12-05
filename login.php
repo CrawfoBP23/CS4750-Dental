@@ -20,7 +20,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 } ?>
 <h1>Staff Login</h1>
-<form action="/index.php" method="post">
+<form action="index.php" method="post">
     <div class="container">
       <label for="username"><b>Username</b></label>
       <input type="text" id="username" placeholder="Enter Username" name="username" required>
