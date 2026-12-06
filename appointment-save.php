@@ -1,6 +1,6 @@
 <?php
 // Sidney: This added appointments and is designed to run before heeader.php, sorta like patient-save.php, then redirects back to the patient page
-// The INSERT fires Maya's Appointment triggers (overbookedTrigger and overbookedUpdateTrigger)
+// The INSERT fires Maya's overbookedTrigger, which blocks past Scheduled appointments. If it blocks the INSERT, its message is shown on the patient page in red
 if (!defined('APP_ACCESS')) { http_response_code(403); exit('Access denied'); }
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); exit; }
 if (!is_string($_POST['csrf'] ?? null) || !hash_equals($_SESSION['csrf'], $_POST['csrf'])) { http_response_code(403); exit('Invalid request.'); }
