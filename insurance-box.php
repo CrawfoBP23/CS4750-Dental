@@ -1,5 +1,5 @@
 <?php
-// Sidney: This creates the insurance box for the patient form (patient-form.php, specifically the <form> section) 
+// Sidney: This creates the insurance box for the patient form (patient-form.php, specifically the form section) 
 // Uses $id (patientID or null when adding)
 // Information is saved by insurance-save.php inside patient-save.php's trnasaction
 // Each row posts policies[n][planCode], [memberID], [groupNum], [status], [policyHolder], [policyRelationship]
