@@ -1,8 +1,9 @@
 <?php
-// Sidney: Adds the ppointment history and add appointment form, which is included by patient.php, which sets $id
+// Sidney: Adds the appointment history and add appointment form, which is included by patient.php, which sets $id
 // Adding an appointment INSERTs into Appointment, firing the triggers for the demo
 if (!defined('APP_ACCESS')) { http_response_code(403); exit('Access denied'); }
 
+// Gets this patient's appointments, strting with the newest first; it shows the services done at each visit as well
 $appts = query("SELECT A.apptID, A.apptDate, A.apptTime, A.apptStatus,
         CONCAT(Pr.firstName,' ',Pr.lastName) AS provider,
         GROUP_CONCAT(S.serviceName ORDER BY S.serviceName SEPARATOR ', ') AS services
@@ -39,6 +40,7 @@ unset($_SESSION['appt_flash']);
 </table>
 
 <h3>Add appointment</h3>
+<!-- Add Appointment form where appointment-save.php saves it, which fires Maya's overbookedTrigger -->
 <form method="post" action="?page=appointment-save">
   <input type="hidden" name="csrf" value="<?= h($_SESSION['csrf']) ?>">
   <input type="hidden" name="patientID" value="<?= h($id) ?>">
