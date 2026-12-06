@@ -20,6 +20,7 @@ if ($id) {
         if ((int)$p['patientID'] === $id) $name = $p['firstName'] . ' ' . $p['lastName'];
     }
     if ($name !== null) {
+        // Runs Maya's stored procedure. The ? keeps the patient ID safe from SQL injection
         $stmt = query('CALL dental_db.showCoverage(?)', [$id]);
         $rows = $stmt->fetchAll();
         // A CALL also returns a status result; close it so later queries on this connection work
