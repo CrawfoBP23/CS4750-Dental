@@ -55,7 +55,10 @@ try {
  if($password !== $confirmPassword){
 	throw new InvalidArgumentException("Passwords don't match.");
  }
- $data['password_hash'] = password_hash($password, PASSWORD_DEFAULT);
+// Changed it so that it doesn't save a blank password- if admin were to edit a staff member, their old password would be replaced with a hash of an empty string, which would lock them out of their account
+ if ($password !== '') {
+    $data['password_hash'] = password_hash($password, PASSWORD_DEFAULT);
+}
  $pdo=db();$pdo->beginTransaction();
  if($id !== null){
     if ($username !== $id){
