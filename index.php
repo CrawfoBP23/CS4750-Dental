@@ -21,7 +21,7 @@ try {
     if ($page === 'appointment-save') { require __DIR__.'/appointment-save.php'; exit; }
     require __DIR__.'/header.php';
     switch ($page) {
-        case 'home': echo '<h1>Dental practice</h1><p>Use the navigation to manage patients.</p>'; break;
+        case 'home': require __DIR__.'/ui-home.php'; break;
         case 'test-db': require __DIR__.'/test-db.php'; break;
         case 'patients': require __DIR__.'/patients.php'; break;
         case 'patient': require __DIR__.'/patient.php'; break;
@@ -36,7 +36,7 @@ try {
     http_response_code(500);
     echo '<p>Unable to complete the request. Check database configuration or contact your administrator.</p>';
 }
-echo '</main></body></html>';
+echo '</main></div></body></html>';
 // Maya's test code
 /*
 $page = $_GET['page'] ?? 'home';

@@ -20,7 +20,7 @@ if (!is_string($q)) {
     </label>
     <button>Search</button>
 </form>
-<table>
+<div class="table-scroll"><table>
     <thead>
         <tr>
             <th>Name</th>
@@ -40,7 +40,7 @@ if (!is_string($q)) {
             <td><a href="?page=staff-form&id=<?=h(rawurlencode($r['username']))?>">Edit</a></td>
         </tr><?php endforeach; ?>
     </tbody>
-</table>
+</table></div>
 <p>Showing up to 200 matching staff.</p>
 <style>
     .button {

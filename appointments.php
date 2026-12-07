@@ -23,7 +23,7 @@ unset($_SESSION['appt_flash']);
   <p class="<?= $apptFlash['ok'] ? 'notice' : 'error' ?>"><?= h($apptFlash['msg']) ?></p>
 <?php endif; ?>
 
-<table>
+<div class="table-scroll"><table>
   <thead><tr><th>Date</th><th>Time</th><th>Provider</th><th>Services</th><th>Status</th></tr></thead>
   <tbody>
   <?php foreach ($appts as $a): ?>
@@ -37,7 +37,7 @@ unset($_SESSION['appt_flash']);
   <?php endforeach; ?>
   <?php if (!$appts): ?><tr><td colspan="5">No appointments on file.</td></tr><?php endif; ?>
   </tbody>
-</table>
+</table></div>
 
 <h3>Add appointment</h3>
 <!-- Add Appointment form where appointment-save.php saves it, which fires Maya's overbookedTrigger -->

@@ -32,9 +32,9 @@ $plans = query('SELECT planCode, planName FROM Insurance_Plan ORDER BY planName'
 $flash = $_SESSION['flash'] ?? null;
 unset($_SESSION['flash']);
 ?>
-<h1>Patients</h1>
+<div class="page-heading"><div><h1>Patient directory</h1><p class="subtitle">Manage patient records, providers and insurance information.</p></div><a class="button" href="?page=patient-form"><?= ui_icon('plus') ?> Add Patient</a></div>
 <?php if ($flash): ?><p class="notice"><?= h($flash) ?></p><?php endif; ?>
-<p><a class="button" href="?page=patient-form">Add Patient</a></p>
+
 
 <form method="get" id="patientFilters" class="filters">
   <input type="hidden" name="page" value="patients">
@@ -68,27 +68,28 @@ unset($_SESSION['flash']);
 </form>
 
 <div id="results">
+<div class="stats"><div class="stat"><?= ui_icon('users') ?><span>Matching patients</span><strong><?= number_format($total) ?></strong></div><div class="stat"><?= ui_icon('list') ?><span>Displayed records</span><strong><?= count($rows) ?></strong></div><div class="stat"><?= ui_icon('provider') ?><span>Providers</span><strong><?= count($providers) ?></strong></div><div class="stat"><?= ui_icon('shield') ?><span>Insurance plans</span><strong><?= count($plans) ?></strong></div></div>
   <p class="count">Showing <?= count($rows) ?> of <?= $total ?> matching patients<?= $total > 200 ? ' (narrow your search to see the rest)' : '' ?>.</p>
-  <table>
+  <div class="table-scroll"><table>
     <thead><tr><th>ID</th><th>Name</th><th>Date of birth</th><th>Preferred provider</th><th>Insurance</th><th>Actions</th></tr></thead>
     <tbody>
     <?php foreach ($rows as $r): $name = $r['firstName'] . ' ' . $r['lastName']; ?>
       <tr>
         <td><?= h($r['patientID']) ?></td>
-        <td><a href="?page=patient&id=<?= h($r['patientID']) ?>"><?= h($r['lastName'] . ', ' . $r['firstName']) ?></a></td>
+        <td><a class="patient-name" href="?page=patient&id=<?= h($r['patientID']) ?>"><span class="avatar" aria-hidden="true"><?= h(mb_strtoupper(mb_substr($r['firstName'],0,1).mb_substr($r['lastName'],0,1))) ?></span><?= h($r['lastName'] . ', ' . $r['firstName']) ?></a></td>
         <td><?= h($r['DoB']) ?></td>
         <td><?= h($r['provider'] ?? '—') ?></td>
         <td><?= h($r['plans'] ?? '—') ?></td>
         <td class="actions">
-          <a href="?page=patient&id=<?= h($r['patientID']) ?>">View</a>
-          <a href="?page=patient-form&id=<?= h($r['patientID']) ?>">Edit</a>
-          <button type="button" class="link danger" data-delete-id="<?= h($r['patientID']) ?>" data-delete-name="<?= h($name) ?>">Delete</button>
+          <a href="?page=patient&id=<?= h($r['patientID']) ?>"><?= ui_icon('eye') ?> View</a>
+          <a href="?page=patient-form&id=<?= h($r['patientID']) ?>"><?= ui_icon('edit') ?> Edit</a>
+          <button type="button" class="link danger" data-delete-id="<?= h($r['patientID']) ?>" data-delete-name="<?= h($name) ?>"><?= ui_icon('trash') ?> Delete</button>
         </td>
       </tr>
     <?php endforeach; ?>
     <?php if (!$rows): ?><tr><td colspan="6">No patients match these filters.</td></tr><?php endif; ?>
     </tbody>
-  </table>
+  </table></div>
 </div>
 
 <?php require __DIR__ . '/delete-dialog.php'; ?>

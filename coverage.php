@@ -54,13 +54,13 @@ if ($id) {
     <p>No coverage rules found. The patient may have no insurance, or their plan has no rules on file.</p>
   <?php else: ?>
     <!-- columns come straight from showCoverage, so it should always work no matter if something is changed -->
-    <table>
+    <div class="table-scroll"><table>
       <thead><tr><?php foreach (array_keys($rows[0]) as $col): ?><th><?= h($col) ?></th><?php endforeach; ?></tr></thead>
       <tbody>
       <?php foreach ($rows as $r): ?>
         <tr><?php foreach ($r as $v): ?><td><?= h($v ?? '—') ?></td><?php endforeach; ?></tr>
       <?php endforeach; ?>
       </tbody>
-    </table>
+    </table></div>
   <?php endif; ?>
 <?php endif; ?>

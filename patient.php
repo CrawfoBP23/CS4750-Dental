@@ -85,7 +85,7 @@ ul.plain{margin:0;padding-left:20px}
 <?php if (!$policies): ?>
   <p class="placeholder">No insurance on file.</p>
 <?php else: ?>
-  <table>
+  <div class="table-scroll"><table>
     <thead><tr><th>Plan</th><th>Member ID</th><th>Group #</th><th>Status</th><th>Policy holder</th></tr></thead>
     <tbody>
     <?php foreach ($policies as $pol): ?>
@@ -98,7 +98,7 @@ ul.plain{margin:0;padding-left:20px}
       </tr>
     <?php endforeach; ?>
     </tbody>
-  </table>
+  </table></div>
   <p><a href="?page=coverage&id=<?= h($id) ?>">View coverage rules →</a></p>
 <?php endif; ?>
 </fieldset>

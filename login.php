@@ -19,7 +19,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 	}
 
 } ?>
-<h1>Staff Login</h1>
+<?php require_once __DIR__.'/ui-icons.php'; ?>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Staff login | Dental Practice</title><?php require __DIR__.'/ui-style.php'; ?></head><body class="login-screen"><main class="login-card"><div class="brand"><?=ui_icon('tooth')?><span><strong>Dental Practice</strong><small>Management workspace</small></span></div><h1>Staff login</h1><p class="subtitle">Sign in to access the practice workspace.</p>
 <form action="index.php" method="post">
     <div class="container">
       <label for="username"><b>Username</b></label>
@@ -28,6 +29,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       <input type="password" id="password" placeholder="Enter Password" name="password" required>
 	<input type="hidden" name="csrf" value="<?= h($_SESSION['csrf']) ?>" >	
       <button type="submit">Login</button>
-      <p><?= h($message) ?></p>
+      <p class="error" role="alert"><?= h($message) ?></p>
     </div>
 </form>
+
+</main></body></html>
